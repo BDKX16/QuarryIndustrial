@@ -11,6 +11,9 @@
     "quarryindustrial:offshore_deck",
     "quarryindustrial:diesel_generator",
     "quarryindustrial:steam_turbine",
-    "quarryindustrial:drone_pad"
+    "quarryindustrial:solar_panel",
+    "quarryindustrial:drone_pad",
+    "quarryindustrial:epitaxy_chamber",
+    "quarryindustrial:irradiation_chamber"
   ]
 }

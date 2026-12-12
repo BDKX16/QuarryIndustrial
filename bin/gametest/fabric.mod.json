@@ -27,7 +27,8 @@
       "org.example.pz.quarryindustrial.gametest.NuclearClientGameTest",
       "org.example.pz.quarryindustrial.gametest.PumpjackClientGameTest",
       "org.example.pz.quarryindustrial.gametest.QuarryClientGameTest",
-      "org.example.pz.quarryindustrial.gametest.PipeFilterClientGameTest"
+      "org.example.pz.quarryindustrial.gametest.PipeFilterClientGameTest",
+      "org.example.pz.quarryindustrial.gametest.PrecisionClientGameTest"
     ]
   },
   "depends": {

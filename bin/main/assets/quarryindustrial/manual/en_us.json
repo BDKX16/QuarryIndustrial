@@ -212,6 +212,62 @@
             "quarryindustrial:steam_turbine",
             "alaindustrial:steam_nozzle"
           ]
+        },
+        {
+          "title": "Orbital Solar Panel",
+          "text": "Satellite-grade solar cells that burn no fuel: place it with open sky above and cable it up. In the End the stars never set and there is no weather, so it gives a constant 256 EU/t. In the Overworld it gives 64 EU/t in daylight (a quarter in rain) and nothing at night, and in the Nether or under a roof nothing. Expensive: two Advanced Circuits, a Machine Casing, tinted glass and diamonds.",
+          "items": [
+            "quarryindustrial:solar_panel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solar",
+      "title": "Orbital Solar Panel",
+      "icon": "quarryindustrial:solar_panel",
+      "pages": [
+        {
+          "title": "Orbital Solar Panel: the full line",
+          "text": "The orbital solar panel isn't crafted in one go: it's built like a real satellite panel, through a chain of steps. Every cell comes from a perfect crystal sliced into wafers, with semiconductor layers grown on top in a clean chamber and hardened against radiation.\n\nThe steps:\n1. Crystal boule\n2. Gold mirrors\n3. Epitaxy Chamber: cells\n4. Irradiation Chamber: hardened cells\n5. Assemble the panel\n\nEach panel needs one boule, one palladium, one gold and one silver, an irradiated diamond and the assembly parts.",
+          "items": [
+            "quarryindustrial:solar_panel"
+          ]
+        },
+        {
+          "title": "Step 1: Crystal boule",
+          "text": "It all starts with a big flawless crystal, like the silicon of real cells. In the crafting grid:\n\nQuartz blocks in the four corners, amethyst blocks in the four edges and a diamond in the centre.\n\nMakes 1 boule. It's the raw material the Epitaxy Chamber will slice.",
+          "items": [
+            "quarryindustrial:crystal_boule"
+          ]
+        },
+        {
+          "title": "Step 2: Gold mirrors",
+          "text": "Space panels carry gold foil that reflects heat and light. In the crafting grid, two gold ingots on top and two glass panes below make 2 gold mirrors.\n\nEach panel needs 2 mirrors.",
+          "items": [
+            "quarryindustrial:gold_mirror"
+          ]
+        },
+        {
+          "title": "Step 3: Epitaxy Chamber",
+          "text": "The core machine. It needs power by cable (64 EU/t). Right-click with the item in hand to load it:\n\n- A crystal boule.\n- One material per layer: palladium (emerald without Ala), gold, and silver (iron without Ala).\n\nOn start it uses one of each and works in two phases you can watch through its glass:\n\n1. Cut (8 s): a ring travels along the boule and slices it into 4 wafers. Each cut face is polished like a mirror: the reflection moves as you walk around it.\n2. Growth (3 × 5 s): a nozzle deposits three layers on each wafer (palladium, gold and the blue top layer), inside a plasma cloud.\n\nA batch of 4 solar cells comes out. Take them with an empty hand (with nothing to take, it tells you its status). Pipes can feed and empty it too.",
+          "items": [
+            "quarryindustrial:epitaxy_chamber"
+          ]
+        },
+        {
+          "title": "Step 4: Irradiation Chamber",
+          "text": "In space there's no atmosphere to stop radiation, so cells are toughened before use.\n\nGive it power (96 EU/t), then right-click with solar cells and with an Ala irradiated diamond (an echo shard without Ala). It handles up to 4 cells per batch and uses one diamond: the cells spin on a carousel around the source and turn from blue to gold.\n\nHardened solar cells come out. This is the step that ties into the mod's nuclear side.",
+          "items": [
+            "quarryindustrial:irradiation_chamber"
+          ]
+        },
+        {
+          "title": "Step 5: Assemble the panel",
+          "text": "In the crafting grid:\n\nFour hardened cells in the corners, two gold mirrors on the top and bottom edges, two advanced circuits and a machine casing in the middle.\n\nYou get the Orbital Solar Panel: no fuel, a constant 256 EU/t in the End (the stars never set), 64 EU/t by day in the Overworld and nothing at night, in the Nether or under a roof. It needs open sky above.",
+          "items": [
+            "quarryindustrial:solar_panel"
+          ]
         }
       ]
     },

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "quarryindustrial:block/solar_panel_top",
+    "bottom": "quarryindustrial:block/solar_panel_bottom",
+    "side": "quarryindustrial:block/solar_panel_side"
+  }
+}
