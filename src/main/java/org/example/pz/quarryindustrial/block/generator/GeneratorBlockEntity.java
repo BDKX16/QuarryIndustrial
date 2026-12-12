@@ -45,7 +45,7 @@ public abstract class GeneratorBlockEntity extends BlockEntity implements InfoMa
     protected abstract long generate(ServerLevel level, BlockPos pos);
 
     /** Lo que entra por caño: combustible o vapor. Nunca se puede sacar. */
-    public abstract Storage<FluidVariant> fluidInput();
+    public abstract @org.jetbrains.annotations.Nullable Storage<FluidVariant> fluidInput();
 
     public abstract Component statusMessage();
 

@@ -35,7 +35,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -51,6 +50,7 @@ import org.example.pz.quarryindustrial.drone.DroneFlights;
 import org.example.pz.quarryindustrial.drone.DroneKind;
 import org.example.pz.quarryindustrial.drone.DroneNetwork;
 import org.example.pz.quarryindustrial.drone.DronePayload;
+import org.example.pz.quarryindustrial.drone.MaintenanceTargets;
 import org.example.pz.quarryindustrial.item.DrillBitItem;
 import org.example.pz.quarryindustrial.item.DroneItem;
 import org.example.pz.quarryindustrial.registry.ModBlockEntities;
@@ -480,31 +480,16 @@ public class DronePadBlockEntity extends BlockEntity implements InfoMachine {
     private @Nullable BlockPos findWornMachine(ServerLevel level, BlockPos pos, boolean hasBit) {
         QuarryConfig.Drones config = QuarryConfig.get().drones;
         int radius = config.maintenanceRadius + surveyUpgrades * config.maintenanceRangeBonus;
-        int chunks = (radius >> 4) + 1;
-        ChunkPos center = ChunkPos.containing(pos);
         double radiusSqr = (double) radius * radius;
-        for (int cx = center.x() - chunks; cx <= center.x() + chunks; cx++) {
-            for (int cz = center.z() - chunks; cz <= center.z() + chunks; cz++) {
-                // El radio es grande: los chunks de las esquinas, que quedan fuera del círculo, ni se consultan
-                double dx = Math.max(0, Math.abs(cx - center.x()) * 16.0 - 16);
-                double dz = Math.max(0, Math.abs(cz - center.z()) * 16.0 - 16);
-                if (dx * dx + dz * dz > radiusSqr) {
-                    continue;
-                }
-                LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
-                if (chunk == null) {
-                    continue;
-                }
-                for (BlockEntity be : chunk.getBlockEntities().values()) {
-                    BlockPos machine = be.getBlockPos();
-                    if (machine.distSqr(pos) > radiusSqr || DroneFlights.claimed(machine)) {
-                        continue;
-                    }
-                    if ((hasBit && needsBit(be, config.maintenanceWear))
-                            || AlaDistillery.fouling(be) >= Math.max(1, config.maintenanceFouling)) {
-                        return machine;
-                    }
-                }
+        // Solo las máquinas cargadas (registro por carga/descarga de block entities): sin recorrer chunks
+        for (BlockPos machine : MaintenanceTargets.loaded(level)) {
+            if (machine.distSqr(pos) > radiusSqr || DroneFlights.claimed(machine)) {
+                continue;
+            }
+            BlockEntity be = level.getBlockEntity(machine);
+            if (be != null && ((hasBit && needsBit(be, config.maintenanceWear))
+                    || AlaDistillery.fouling(be) >= Math.max(1, config.maintenanceFouling))) {
+                return machine;
             }
         }
         return null;

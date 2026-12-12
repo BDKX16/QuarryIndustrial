@@ -38,5 +38,6 @@ public class Quarryindustrial implements ModInitializer {
         ModSounds.init();
         DroneConsoleService.init();
         PipeFilterEvents.init();
+        org.example.pz.quarryindustrial.drone.MaintenanceTargets.init();
     }
 }

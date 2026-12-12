@@ -35,7 +35,8 @@ public class GeneratorBlock extends BaseEntityBlock {
 
     public enum Kind {
         DIESEL,
-        STEAM_TURBINE
+        STEAM_TURBINE,
+        SOLAR_PANEL
     }
 
     private final Kind kind;
@@ -67,7 +68,11 @@ public class GeneratorBlock extends BaseEntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return kind == Kind.DIESEL ? new DieselGeneratorBlockEntity(pos, state) : new SteamTurbineBlockEntity(pos, state);
+        return switch (kind) {
+            case DIESEL -> new DieselGeneratorBlockEntity(pos, state);
+            case STEAM_TURBINE -> new SteamTurbineBlockEntity(pos, state);
+            case SOLAR_PANEL -> new SolarPanelBlockEntity(pos, state);
+        };
     }
 
     @Override
@@ -87,6 +92,7 @@ public class GeneratorBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.getBlockEntity(pos) instanceof GeneratorBlockEntity generator
+                && generator.fluidInput() != null
                 && FluidStorageUtil.interactWithFluidStorage(generator.fluidInput(), player, hand)) {
             return InteractionResult.SUCCESS;
         }
@@ -105,7 +111,7 @@ public class GeneratorBlock extends BaseEntityBlock {
     /** Humo del escape (diésel) o vapor que se escapa (turbina) mientras está encendido. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(LIT)) {
+        if (!state.getValue(LIT) || kind == Kind.SOLAR_PANEL) {
             return;
         }
         double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.3;

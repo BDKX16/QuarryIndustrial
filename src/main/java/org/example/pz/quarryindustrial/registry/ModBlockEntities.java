@@ -8,6 +8,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.example.pz.quarryindustrial.Quarryindustrial;
 import org.example.pz.quarryindustrial.block.drone.DronePadBlockEntity;
 import org.example.pz.quarryindustrial.block.generator.DieselGeneratorBlockEntity;
+import org.example.pz.quarryindustrial.block.generator.SolarPanelBlockEntity;
+import org.example.pz.quarryindustrial.block.precision.EpitaxyChamberBlockEntity;
+import org.example.pz.quarryindustrial.block.precision.IrradiationChamberBlockEntity;
 import org.example.pz.quarryindustrial.block.generator.SteamTurbineBlockEntity;
 import org.example.pz.quarryindustrial.block.offshore.OffshoreDeckBlockEntity;
 import org.example.pz.quarryindustrial.block.offshore.OffshoreRigBlockEntity;
@@ -42,6 +45,15 @@ public final class ModBlockEntities {
     public static final BlockEntityType<DieselGeneratorBlockEntity> DIESEL_GENERATOR = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, Quarryindustrial.id("diesel_generator"),
             new BlockEntityType<>(DieselGeneratorBlockEntity::new, Set.of(ModBlocks.DIESEL_GENERATOR)));
+    public static final BlockEntityType<EpitaxyChamberBlockEntity> EPITAXY_CHAMBER = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, Quarryindustrial.id("epitaxy_chamber"),
+            new BlockEntityType<>(EpitaxyChamberBlockEntity::new, Set.of(ModBlocks.EPITAXY_CHAMBER)));
+    public static final BlockEntityType<IrradiationChamberBlockEntity> IRRADIATION_CHAMBER = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, Quarryindustrial.id("irradiation_chamber"),
+            new BlockEntityType<>(IrradiationChamberBlockEntity::new, Set.of(ModBlocks.IRRADIATION_CHAMBER)));
+    public static final BlockEntityType<SolarPanelBlockEntity> SOLAR_PANEL = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, Quarryindustrial.id("solar_panel"),
+            new BlockEntityType<>(SolarPanelBlockEntity::new, Set.of(ModBlocks.SOLAR_PANEL)));
     public static final BlockEntityType<SteamTurbineBlockEntity> STEAM_TURBINE = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, Quarryindustrial.id("steam_turbine"),
             new BlockEntityType<>(SteamTurbineBlockEntity::new, Set.of(ModBlocks.STEAM_TURBINE)));
@@ -91,6 +103,11 @@ public final class ModBlockEntities {
         FluidStorage.SIDED.registerForBlockEntity((generator, side) -> generator.fluidInput(), DIESEL_GENERATOR);
         EnergyStorage.SIDED.registerForBlockEntity((turbine, side) -> turbine.energy, STEAM_TURBINE);
         FluidStorage.SIDED.registerForBlockEntity((turbine, side) -> turbine.fluidInput(), STEAM_TURBINE);
+        EnergyStorage.SIDED.registerForBlockEntity((solar, side) -> solar.energy, SOLAR_PANEL);
+        EnergyStorage.SIDED.registerForBlockEntity((machine, side) -> machine.energy, EPITAXY_CHAMBER);
+        ItemStorage.SIDED.registerForBlockEntity((machine, side) -> machine.itemStorage(), EPITAXY_CHAMBER);
+        EnergyStorage.SIDED.registerForBlockEntity((machine, side) -> machine.energy, IRRADIATION_CHAMBER);
+        ItemStorage.SIDED.registerForBlockEntity((machine, side) -> machine.itemStorage(), IRRADIATION_CHAMBER);
 
         // Offshore: combustible y energía por el controlador; oil (solo salida) y energía por la cubierta
         EnergyStorage.SIDED.registerForBlockEntity((rig, side) -> rig.energy, OFFSHORE_RIG);

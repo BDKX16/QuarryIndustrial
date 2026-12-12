@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GG",
+    "PP"
+  ],
+  "key": {
+    "G": "#c:ingots/gold",
+    "P": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "quarryindustrial:gold_mirror",
+    "count": 2
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "alaindustrial:silver_ingot",
+      "required": false
+    },
+    "minecraft:iron_ingot"
+  ]
+}

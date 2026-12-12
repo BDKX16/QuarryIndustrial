@@ -16,12 +16,20 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
@@ -87,17 +95,17 @@ public final class ExploredTerrain {
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (++sinceSave >= AUTOSAVE_TICKS) {
                 sinceSave = 0;
-                saveAll();
+                saveAll(false);
             }
         });
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(
-                client -> saveAll());
+                client -> saveAll(true));
         net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             if (client.level != null) {
                 rememberAround(client.level, client.player == null ? ChunkPos.ZERO : client.player.chunkPosition(),
                         client.options.getEffectiveRenderDistance());
             }
-            saveAll();
+            saveAll(true);
             MAPS.clear();
             DIRTY.clear();
             LOADED.clear();
@@ -169,12 +177,35 @@ public final class ExploredTerrain {
         return maps(key(level)).get(ChunkPos.pack(chunkX, chunkZ));
     }
 
-    /** Escribe a disco lo que cambió. */
-    public static void saveAll() {
+    /** Un solo hilo de fondo escribe los archivos, en orden: el autoguardado no frena el juego. */
+    private static final ExecutorService WRITER = Executors.newSingleThreadExecutor(runnable -> {
+        Thread thread = new Thread(runnable, "quarryindustrial-map-writer");
+        thread.setDaemon(true);
+        return thread;
+    });
+
+    /**
+     * Escribe a disco lo que cambió. Se copia el índice del mapa acá (los Chunk no se modifican una vez guardados, así
+     * que no hace falta copiarlos) y se comprime y escribe en el hilo de fondo; con {@code wait} se espera a que termine
+     * (al cerrar el juego o salir del mundo).
+     */
+    public static void saveAll(boolean wait) {
+        Future<?> last = null;
         for (Map.Entry<String, Map<Long, Chunk>> entry : MAPS.entrySet()) {
             if (Boolean.TRUE.equals(DIRTY.get(entry.getKey()))) {
-                save(entry.getKey(), entry.getValue());
-                DIRTY.put(entry.getKey(), false);
+                String key = entry.getKey();
+                Map<Long, Chunk> snapshot = new HashMap<>(entry.getValue());
+                DIRTY.put(key, false);
+                last = WRITER.submit(() -> save(key, snapshot));
+            }
+        }
+        if (wait && last != null) {
+            try {
+                last.get(30, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (ExecutionException | TimeoutException e) {
+                Quarryindustrial.LOGGER.warn("No se pudo terminar de guardar el mapa", e);
             }
         }
     }
@@ -247,7 +278,8 @@ public final class ExploredTerrain {
         Path path = file(key);
         try {
             Files.createDirectories(path.getParent());
-            try (OutputStream raw = Files.newOutputStream(path);
+            Path temp = path.resolveSibling(path.getFileName() + ".tmp");
+            try (OutputStream raw = Files.newOutputStream(temp);
                  DataOutputStream out = new DataOutputStream(new GZIPOutputStream(raw))) {
                 out.writeInt(VERSION);
                 out.writeInt(chunks.size());
@@ -258,6 +290,11 @@ public final class ExploredTerrain {
                         out.writeShort(height);
                     }
                 }
+            }
+            try {
+                Files.move(temp, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException e) {
+                Files.move(temp, path, StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (IOException e) {
             Quarryindustrial.LOGGER.warn("No se pudo guardar el mapa {}", path, e);

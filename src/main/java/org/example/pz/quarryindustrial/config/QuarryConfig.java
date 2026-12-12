@@ -130,6 +130,31 @@ public final class QuarryConfig {
         public long turbineMaxOutputPerTick = 1024;
         public long turbineCapacity = 100_000;
         public int turbineTankBuckets = 16;
+        /** Panel solar orbital: EU/t en el End (las estrellas no se ponen: constante, sin clima), de día en una dimensión con sol, y cuánto rinde con lluvia (fracción). */
+        public long solarEndEuPerTick = 256;
+        public long solarDayEuPerTick = 64;
+        public double solarRainFactor = 0.25;
+        public long solarCapacity = 200_000;
+        public long solarMaxOutputPerTick = 512;
+    }
+
+    // ── Línea del panel solar orbital: cámara de epitaxia y cámara de irradiación ──
+
+    public Precision precision = new Precision();
+
+    public static final class Precision {
+        /** Cámara de epitaxia: EU/t, buffer, ticks de corte del lingote y ticks por cada una de las tres capas. */
+        public long epitaxyEuPerTick = 64;
+        public long epitaxyCapacity = 40_000;
+        public int epitaxyCutTicks = 160;
+        public int epitaxyLayerTicks = 100;
+        /** Celdas que salen de cada lingote (las obleas del corte). */
+        public int epitaxyCellsPerBoule = 4;
+        /** Cámara de irradiación: EU/t, buffer, ticks por tanda y celdas por tanda (gasta una fuente de radiación). */
+        public long irradiationEuPerTick = 96;
+        public long irradiationCapacity = 40_000;
+        public int irradiationTicks = 200;
+        public int irradiationBatch = 4;
     }
 
     // ── Cigüeña de petróleo (pumpjack) ──

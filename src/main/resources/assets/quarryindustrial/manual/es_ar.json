@@ -212,6 +212,62 @@
             "quarryindustrial:steam_turbine",
             "alaindustrial:steam_nozzle"
           ]
+        },
+        {
+          "title": "Panel solar orbital",
+          "text": "Celdas solares de grado satelital que no queman nada: ponelo con cielo despejado encima y conectalo con cables. En el End las estrellas no se ponen y no hay clima, así que da 256 EU/t constantes. En el Overworld da 64 EU/t de día (un cuarto con lluvia) y nada de noche, y en el Nether o bajo techo nada. Es caro: dos Circuitos Avanzados, una Carcasa de Máquina, vidrio tintado y diamantes.",
+          "items": [
+            "quarryindustrial:solar_panel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solar",
+      "title": "Panel solar orbital",
+      "icon": "quarryindustrial:solar_panel",
+      "pages": [
+        {
+          "title": "Panel solar orbital: la línea completa",
+          "text": "El panel solar orbital no se craftea de un tirón: se fabrica como un panel satelital de verdad, con una cadena de pasos. Cada celda sale de un cristal perfecto cortado en obleas, con capas de semiconductor crecidas encima en una cámara limpia y endurecidas contra la radiación.\n\nLos pasos:\n1. Lingote de cristal\n2. Espejos de oro\n3. Cámara de epitaxia: celdas\n4. Cámara de irradiación: celdas endurecidas\n5. Armar el panel\n\nPor cada panel hace falta un lingote, un paladio, un oro y una plata, un diamante irradiado y las piezas de ensamble.",
+          "items": [
+            "quarryindustrial:solar_panel"
+          ]
+        },
+        {
+          "title": "Paso 1: Lingote de cristal",
+          "text": "Todo empieza con un cristal grande y sin defectos, como el silicio de las celdas reales. En la mesa de crafteo:\n\nCuarzo (bloque) en las cuatro esquinas, bloques de amatista en las cuatro cruces y un diamante en el centro.\n\nHace 1 lingote. Es la materia prima que la cámara de epitaxia va a rebanar.",
+          "items": [
+            "quarryindustrial:crystal_boule"
+          ]
+        },
+        {
+          "title": "Paso 2: Espejos de oro",
+          "text": "Los paneles espaciales llevan láminas de oro que reflejan el calor y la luz. En la mesa de crafteo, dos lingotes de oro arriba y dos paneles de vidrio abajo hacen 2 espejos de oro.\n\nPara cada panel hacen falta 2 espejos.",
+          "items": [
+            "quarryindustrial:gold_mirror"
+          ]
+        },
+        {
+          "title": "Paso 3: Cámara de epitaxia",
+          "text": "Es la máquina central. Necesita energía por cable (64 EU/t). Clic derecho con el ítem en la mano para cargarla:\n\n- Lingote de cristal.\n- Una capa de cada material: paladio (o esmeralda sin Ala), oro y plata (o hierro sin Ala).\n\nAl arrancar gasta uno de cada uno y trabaja en dos fases, que se ven en su vidrio:\n\n1. Corte (8 s): un aro recorre el lingote y lo rebana en 4 obleas. Cada corte queda pulido como un espejo: el reflejo se mueve al caminar a su alrededor.\n2. Crecimiento (3 × 5 s): una boquilla deposita tres capas sobre cada oblea (paladio, oro y la capa azul), dentro de una nube de plasma.\n\nSale un lote de 4 celdas solares. Con la mano vacía las sacás (y si no hay nada, te dice el estado). También entra y sale por caños.",
+          "items": [
+            "quarryindustrial:epitaxy_chamber"
+          ]
+        },
+        {
+          "title": "Paso 4: Cámara de irradiación",
+          "text": "En el espacio no hay atmósfera que frene la radiación, así que las celdas se curten antes de usarlas.\n\nPonele energía (96 EU/t), clic derecho con celdas solares y con un diamante irradiado de Ala (o un fragmento de eco sin Ala). Procesa hasta 4 celdas por tanda y gasta un diamante: las celdas giran en un carrusel alrededor de la fuente y pasan de azul a doradas.\n\nSalen celdas solares endurecidas. Es el paso que conecta con la parte nuclear del mod.",
+          "items": [
+            "quarryindustrial:irradiation_chamber"
+          ]
+        },
+        {
+          "title": "Paso 5: Armar el panel",
+          "text": "En la mesa de crafteo:\n\nCuatro celdas endurecidas en las esquinas, dos espejos de oro en los costados de arriba y abajo, dos circuitos avanzados y una carcasa de máquina en el medio.\n\nEl resultado es el Panel solar orbital: sin combustible, 256 EU/t constantes en el End (las estrellas no se ponen), 64 EU/t de día en el Overworld y nada de noche, en el Nether o bajo techo. Necesita cielo despejado encima.",
+          "items": [
+            "quarryindustrial:solar_panel"
+          ]
         }
       ]
     },

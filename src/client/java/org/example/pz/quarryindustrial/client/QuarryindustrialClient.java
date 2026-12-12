@@ -19,6 +19,8 @@ import org.example.pz.quarryindustrial.block.quarry.QuarryBlockEntity;
 import org.example.pz.quarryindustrial.client.manual.ManualScreen;
 import org.example.pz.quarryindustrial.item.ManualItem;
 import org.example.pz.quarryindustrial.client.render.DronePadRenderer;
+import org.example.pz.quarryindustrial.client.render.EpitaxyRenderer;
+import org.example.pz.quarryindustrial.client.render.IrradiationRenderer;
 import org.example.pz.quarryindustrial.client.render.DroneRenderer;
 import org.example.pz.quarryindustrial.client.render.OffshoreRenderer;
 import org.example.pz.quarryindustrial.client.render.PumpjackRenderer;
@@ -59,6 +61,8 @@ public class QuarryindustrialClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.PUMPJACK, PumpjackRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.OFFSHORE_RIG, OffshoreRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.DRONE_PAD, DronePadRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.EPITAXY_CHAMBER, EpitaxyRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.IRRADIATION_CHAMBER, IrradiationRenderer::new);
         EntityRendererRegistry.register(ModEntities.DRONE, DroneRenderer::new);
         registerPipeFilterRenderer();
         QuarryBlockEntity.clientTickHook = MachineSounds::tickQuarry;

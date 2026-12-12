@@ -67,6 +67,12 @@ public final class ModItems {
     /** Mejora del filtro de caño: de 1 a 5 ítems distintos. Va en el slot de mejora de la GUI del filtro. */
     public static final Item PIPE_FILTER_UPGRADE = register("pipe_filter_upgrade", Item::new,
             new Item.Properties().stacksTo(16));
+    /** Línea del panel solar orbital: lingote de cristal, celdas (epitaxia) y celdas endurecidas (irradiación). */
+    public static final Item CRYSTAL_BOULE = register("crystal_boule", Item::new, new Item.Properties().stacksTo(16));
+    public static final Item SOLAR_CELL = register("solar_cell", Item::new, new Item.Properties().stacksTo(64));
+    public static final Item HARDENED_SOLAR_CELL = register("hardened_solar_cell", Item::new,
+            new Item.Properties().stacksTo(64));
+    public static final Item GOLD_MIRROR = register("gold_mirror", Item::new, new Item.Properties().stacksTo(64));
     public static final ManualItem MANUAL = register("manual", ManualItem::new, new Item.Properties().stacksTo(1));
 
     public static final CreativeModeTab TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
@@ -87,6 +93,13 @@ public final class ModItems {
                         output.accept(ModBlocks.OFFSHORE_RIG);
                         output.accept(ModBlocks.DIESEL_GENERATOR);
                         output.accept(ModBlocks.STEAM_TURBINE);
+                        output.accept(ModBlocks.SOLAR_PANEL);
+                        output.accept(ModBlocks.EPITAXY_CHAMBER);
+                        output.accept(ModBlocks.IRRADIATION_CHAMBER);
+                        output.accept(CRYSTAL_BOULE);
+                        output.accept(GOLD_MIRROR);
+                        output.accept(SOLAR_CELL);
+                        output.accept(HARDENED_SOLAR_CELL);
                         output.accept(ModBlocks.DRONE_PAD);
                         output.accept(ModBlocks.DRONE_CONSOLE);
                         output.accept(DRONE_LINKER);

@@ -1,0 +1,45 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:and",
+        "values": [
+          {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+              "alaindustrial"
+            ]
+          },
+          {
+            "condition": "fabric:registry_contains",
+            "registry": "minecraft:item",
+            "values": [
+              "alaindustrial:advanced_circuit",
+              "alaindustrial:machine_casing",
+              "alaindustrial:advanced_machine_casing",
+              "alaindustrial:reinforced_glass",
+              "alaindustrial:shielding_alloy_plate"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HMH",
+    "CXC",
+    "HMH"
+  ],
+  "key": {
+    "H": "quarryindustrial:hardened_solar_cell",
+    "M": "quarryindustrial:gold_mirror",
+    "C": "minecraft:comparator",
+    "X": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "quarryindustrial:solar_panel"
+  }
+}

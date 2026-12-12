@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "alaindustrial:irradiated_diamond",
+      "required": false
+    },
+    "minecraft:echo_shard"
+  ]
+}

@@ -54,7 +54,11 @@ public enum InfoKind {
             Field.choice("status", generatorStates(), new int[]{0xFF404040, 0xFF1E8A3C}),
             Field.number("output", "EU/t"),
             Field.bar("energy", "EU", 0xFFFFD24A, 0xFFFF3D5A),
-            Field.bar("steam", "mB", 0xFFE8E8F0, 0xFF9AA0B0)));
+            Field.bar("steam", "mB", 0xFFE8E8F0, 0xFF9AA0B0))),
+    SOLAR_PANEL("solar_panel", List.of(
+            Field.choice("status", generatorStates(), new int[]{0xFF404040, 0xFF1E8A3C}),
+            Field.number("output", "EU/t"),
+            Field.bar("energy", "EU", 0xFFFFD24A, 0xFFFF3D5A)));
 
     public enum Type {
         /** Una opción de una lista (estado, sí/no): guarda el índice. */

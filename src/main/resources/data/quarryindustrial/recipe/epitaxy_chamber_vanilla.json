@@ -1,0 +1,46 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:and",
+        "values": [
+          {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+              "alaindustrial"
+            ]
+          },
+          {
+            "condition": "fabric:registry_contains",
+            "registry": "minecraft:item",
+            "values": [
+              "alaindustrial:advanced_circuit",
+              "alaindustrial:machine_casing",
+              "alaindustrial:advanced_machine_casing",
+              "alaindustrial:reinforced_glass",
+              "alaindustrial:shielding_alloy_plate"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "RRR",
+    "CXC",
+    "PDP"
+  ],
+  "key": {
+    "R": "minecraft:glass",
+    "C": "minecraft:comparator",
+    "X": "minecraft:iron_block",
+    "P": "minecraft:iron_ingot",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "quarryindustrial:epitaxy_chamber"
+  }
+}

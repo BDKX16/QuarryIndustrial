@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.3.1 — Menos tirones
+
+### Nuevo
+
+- **Panel solar orbital.** Generador sin combustible con celdas de grado satelital. Necesita cielo despejado encima.
+  En el End las estrellas no se ponen y no hay clima, así que da siempre 256 EU/t; de día en una dimensión con sol da
+  64 EU/t (un cuarto con lluvia) y de noche, en el Nether o bajo techo no produce. Buffer de 200.000 EU y salida de
+  hasta 512 EU/t, todo configurable. Receta cara: dos Circuitos Avanzados de Ala, una Carcasa de Máquina, tres vidrios
+  tintados, dos diamantes y un bloque de cuarzo (con comparadores e hierro si no está Ala Industrial).
+- **El panel solar orbital ahora se fabrica en una línea de producción**, como uno de satélite de verdad (hay un
+  capítulo nuevo del manual que lo explica paso a paso):
+  1. **Lingote de cristal** (cuarzo, amatista y un diamante) y **Espejo de oro** (oro sobre vidrio).
+  2. **Cámara de epitaxia** (nueva, 64 EU/t): un aro de corte rebana el lingote en 4 obleas y a cada una le crecen
+     las tres capas de una celda de triple unión (paladio, oro y plata). El modelo 3D muestra todo el proceso: cada
+     corte queda pulido como un espejo y el reflejo se mueve según desde dónde se mire; después una boquilla deposita
+     las capas dentro de una nube de plasma. Sin GUI: clic derecho con el ítem lo carga, con la mano vacía saca las
+     celdas o muestra el estado; también entra y sale por caños.
+  3. **Cámara de irradiación** (nueva, 96 EU/t): endurece las celdas con un diamante irradiado de Ala (hasta 4 por
+     tanda) en un carrusel que gira alrededor de la fuente.
+  4. El panel se arma con 4 celdas endurecidas, 2 espejos de oro, 2 circuitos avanzados y una carcasa de máquina.
+
+### Arreglos
+
+- **El juego ya no se congela cada tanto por el mapa de la centralita.** El terreno que el mapa recuerda se guardaba
+  en disco cada minuto desde el hilo principal del cliente, comprimiendo todo el archivo de golpe; cuanto más se
+  exploraba, más tardaba y más se notaba el tirón. Ahora el autoguardado (y el de al cerrar la centralita) copia el
+  índice y escribe en un hilo aparte. Al cerrar el juego o salir del mundo se sigue esperando a que termine, para no
+  perder nada, y el archivo se escribe a uno temporal que se renombra al final, así un cierre a mitad de escritura no
+  lo corrompe. El formato del archivo no cambió: los mapas ya guardados se leen igual.
+
+### Cambios
+
+- **El dron de mantenimiento busca más liviano.** Antes, cada 5 segundos, cada pad recorría todos los block entities
+  de todos los chunks cargados dentro de su radio (hasta unos 2000 bloques con mejoras de alcance) para encontrar una
+  quarry, plataforma o columna de destilación que atender. Ahora se lleva un registro de esas máquinas (se anotan al
+  cargarse el chunk y se sacan al descargarse o romperse) y el pad solo recorre esa lista. Sigue atendiendo
+  únicamente máquinas de chunks cargados; el resultado es el mismo con mucho menos trabajo por tick.
+
 ## 1.3.0 — Filtro de caño
 
 ### Nuevo

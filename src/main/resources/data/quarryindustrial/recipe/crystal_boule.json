@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QAQ",
+    "ADA",
+    "QAQ"
+  ],
+  "key": {
+    "Q": "minecraft:quartz_block",
+    "A": "minecraft:amethyst_block",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "quarryindustrial:crystal_boule"
+  }
+}

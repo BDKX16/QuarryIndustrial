@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "alaindustrial:palladium_ingot",
+      "required": false
+    },
+    "minecraft:emerald"
+  ]
+}

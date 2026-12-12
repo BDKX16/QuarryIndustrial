@@ -18,6 +18,7 @@ import org.example.pz.quarryindustrial.block.generator.GeneratorBlock;
 import org.example.pz.quarryindustrial.block.offshore.OffshoreDeckBlock;
 import org.example.pz.quarryindustrial.block.offshore.OffshoreLegBlock;
 import org.example.pz.quarryindustrial.block.offshore.OffshoreRigBlock;
+import org.example.pz.quarryindustrial.block.precision.PrecisionBlock;
 import org.example.pz.quarryindustrial.block.pumpjack.PumpjackBlock;
 import org.example.pz.quarryindustrial.block.pumpjack.PumpjackPartBlock;
 import org.example.pz.quarryindustrial.block.splitter.EnergySplitterBlock;
@@ -89,6 +90,34 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of()
                     .strength(3.5f)
                     .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL));
+
+    /** Panel solar orbital: sin combustible, rinde según la dimensión (constante en el End). */
+    public static final GeneratorBlock SOLAR_PANEL = register("solar_panel",
+            properties -> new GeneratorBlock(GeneratorBlock.Kind.SOLAR_PANEL, properties),
+            BlockBehaviour.Properties.of()
+                    .strength(3.5f)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> state.getValue(GeneratorBlock.LIT) ? 5 : 0)
+                    .sound(SoundType.METAL));
+
+    /** Cámara de epitaxia: corta el lingote de cristal en obleas y les crece las tres capas de la celda solar. */
+    public static final PrecisionBlock EPITAXY_CHAMBER = register("epitaxy_chamber",
+            properties -> new PrecisionBlock(PrecisionBlock.Kind.EPITAXY, properties),
+            BlockBehaviour.Properties.of()
+                    .strength(4.0f)
+                    .requiresCorrectToolForDrops()
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(PrecisionBlock.LIT) ? 9 : 0)
+                    .sound(SoundType.METAL));
+    /** Cámara de irradiación: endurece las celdas contra la radiación. */
+    public static final PrecisionBlock IRRADIATION_CHAMBER = register("irradiation_chamber",
+            properties -> new PrecisionBlock(PrecisionBlock.Kind.IRRADIATION, properties),
+            BlockBehaviour.Properties.of()
+                    .strength(4.0f)
+                    .requiresCorrectToolForDrops()
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(PrecisionBlock.LIT) ? 11 : 0)
                     .sound(SoundType.METAL));
 
     /** Plataforma offshore: el controlador se pone sobre el agua y arma cubierta y patas. */

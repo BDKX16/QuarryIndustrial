@@ -164,7 +164,7 @@ public class DroneConsoleScreen extends Screen {
             tiles.close();
             tiles = null;
         }
-        ExploredTerrain.saveAll();
+        ExploredTerrain.saveAll(false);
     }
 
     private void request() {

@@ -14,6 +14,14 @@ public final class ModTags {
     public static final TagKey<Item> VOID_FILTER =
             TagKey.create(Registries.ITEM, Quarryindustrial.id("void_filter"));
 
+    /** Materiales de las tres capas de la cámara de epitaxia, y la fuente de radiación de la de irradiación. */
+    public static final TagKey<Item> EPITAXY_BASE = TagKey.create(Registries.ITEM, Quarryindustrial.id("epitaxy_base"));
+    public static final TagKey<Item> EPITAXY_MIDDLE =
+            TagKey.create(Registries.ITEM, Quarryindustrial.id("epitaxy_middle"));
+    public static final TagKey<Item> EPITAXY_TOP = TagKey.create(Registries.ITEM, Quarryindustrial.id("epitaxy_top"));
+    public static final TagKey<Item> RADIATION_SOURCE =
+            TagKey.create(Registries.ITEM, Quarryindustrial.id("radiation_source"));
+
     private ModTags() {
     }
 }

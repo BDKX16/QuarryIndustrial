@@ -33,6 +33,9 @@ public final class MachineGuide {
         add(entries, ModBlocks.OFFSHORE_RIG.asItem(), "offshore_rig");
         add(entries, ModBlocks.DIESEL_GENERATOR.asItem(), "diesel_generator");
         add(entries, ModBlocks.STEAM_TURBINE.asItem(), "steam_turbine");
+        add(entries, ModBlocks.SOLAR_PANEL.asItem(), "solar_panel");
+        add(entries, ModBlocks.EPITAXY_CHAMBER.asItem(), "epitaxy_chamber");
+        add(entries, ModBlocks.IRRADIATION_CHAMBER.asItem(), "irradiation_chamber");
         add(entries, ModBlocks.DRONE_PAD.asItem(), "drone_pad");
         add(entries, ModBlocks.DRONE_CONSOLE.asItem(), "drone_console");
         add(entries, ModBlocks.RADAR.asItem(), "drone_radar");
